@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TravelDoc - Visa Requirements Checker
+
+A production-ready, mobile-first Next.js PWA for checking visa requirements, optimized for Refugee Travel Document holders.
+
+## Features
+
+- Check visa requirements for 190+ countries
+- Specialized for Refugee Travel Document holders
+- Dark/Light mode support
+- Recent searches history
+- Save favorite countries
+- Mobile-first, responsive design
+- PWA installable
+
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** TailwindCSS + shadcn/ui
+- **Icons:** lucide-react
+- **State:** React hooks + localStorage
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone <repository-url>
+cd traveldoc
+
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `SHERPA_API_KEY` | API key for Sherpa visa data | No (uses mock data if not set) |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+traveldoc/
+├── app/                    # Next.js App Router pages
+│   ├── api/visa/          # API route for visa data
+│   ├── countries/         # Browse countries page
+│   ├── results/           # Search results page
+│   └── settings/          # Settings page
+├── components/
+│   ├── ui/                # shadcn/ui components
+│   ├── layout/            # Header, Footer, WhatsApp button
+│   ├── home/              # Home page components
+│   ├── results/           # Results page components
+│   └── shared/            # Shared components
+├── hooks/                 # Custom React hooks
+├── lib/                   # Utilities and API clients
+│   └── sherpa/            # Sherpa API integration
+└── providers/             # React context providers
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Visa Categories
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Category | Description |
+|----------|-------------|
+| Visa-Free | No visa required |
+| eVisa | Apply online before travel |
+| Visa on Arrival | Get visa at destination |
+| Embassy Visa | Must apply at embassy |
+| Not Permitted | Entry not allowed |
+| Unknown | Unable to determine |
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Vercel (Recommended)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Add environment variables if needed
+4. Deploy!
+
+### Manual Build
+
+```bash
+npm run build
+npm start
+```
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+MIT
+
+---
+
+Created by Aboud Elzubair
